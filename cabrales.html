@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabrales | Lungo</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/trazo.png">
+
+    <style>
+        /* --- RESET Y VARIABLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --color-cabrales: #B58B37; 
+            --color-dark: #1a1a1a;
+            --color-text: #ffffff;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-dark);
+            color: var(--color-text);
+            overflow-x: hidden;
+        }
+
+        /* --- CURSOR --- */
+        .cursor {
+            width: 24px; height: 24px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-dot {
+            width: 6px; height: 6px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        /* --- HEADER --- */
+        .header { position: fixed; top: 20px; width: 100%; z-index: 90; padding: 20px 0; }
+        .header .container { display: flex; justify-content: flex-start; max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background-color: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        .back-btn:hover { background-color: #fff; color: #000; }
+
+        /* --- SECCIÓN INICIAL (LOGO CON SOMBRA) --- */
+        .hero-cabrales {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--color-cabrales);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cabrales-logo {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+            filter: brightness(0) invert(1) drop-shadow(0 30px 40px rgba(0,0,0,0.5));
+            animation: entradaLogo 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            cursor: pointer;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        @keyframes entradaLogo {
+            0% { transform: perspective(1000px) rotateX(90deg) translateY(100px); opacity: 0; }
+            100% { transform: perspective(1000px) rotateX(0deg) translateY(0); opacity: 1; }
+        }
+
+        .cabrales-logo:hover {
+            transform: scale(1.05) rotateY(10deg);
+            filter: brightness(0) invert(1) drop-shadow(0 20px 30px rgba(0,0,0,0.7));
+        }
+
+        /* --- SECCIONES DE PRODUCTOS --- */
+        .producto-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0; /* Espacio para que el contenido respire */
+        }
+
+        /* Contenedor del texto y el logo complementario (Centrado) */
+        .info-container {
+            width: 100%;
+            max-width: 800px;
+            padding: 0 40px;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* --- TEXTOS ANIMADOS (Reveal) --- */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .producto-nombre {
+            font-size: clamp(4rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -4px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .producto-descripcion {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Imagen complementaria (mate, feca, tee) */
+        .img-complementaria {
+            width: 150px;
+            height: auto;
+            display: block;
+            margin: 0 auto 30px auto; /* Centrada y con margen */
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .img-complementaria:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- IMÁGENES PRINCIPALES AL CORTE (BLEED) --- */
+        .img-bleed-container {
+            width: 100vw; /* Ocupa todo el ancho */
+            position: relative;
+            display: flex;
+            justify-content: center;
+            overflow: hidden; /* Corta lo que se sale */
+            margin-bottom: 40px;
+        }
+
+        .producto-principal-img {
+            width: 90vw; /* Casi todo el ancho para que se sienta gigante */
+            max-width: 1200px;
+            height: auto;
+            display: block;
+            /* Sombra para que resalte */
+            filter: drop-shadow(0 30px 50px rgba(0,0,0,0.4));
+        }
+
+        /* --- FONDOS ESPECÍFICOS --- */
+
+        /* 1. YERBA */
+        .bg-yerba {
+            background: linear-gradient(135deg, #1E3B1E 0%, #2E4A2B 100%);
+        }
+        .bg-yerba .producto-nombre { color: #A3D9A5; }
+
+        /* 2. CAFÉ */
+        .bg-cafe {
+            background: linear-gradient(135deg, #B89B7A 0%, #D2B48C 100%);
+            color: #3E2723;
+        }
+        .bg-cafe .producto-nombre { color: #3E2723; }
+        .bg-cafe .producto-descripcion { color: #4E342E; }
+
+        /* 3. TÉ */
+        .bg-te {
+            background: linear-gradient(135deg, #6B8E6B 0%, #8FBC8F 100%);
+        }
+        .bg-te .producto-nombre { color: #ffffff; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .cursor, .cursor-dot { display: none; }
+            .header .container { padding: 0 20px; }
+            .cabrales-logo { max-width: 90%; }
+            .producto-nombre { font-size: 3.5rem; }
+            .producto-principal-img { width: 100vw; } /* Full width en móvil */
+            .info-container { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PUNTERO -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <a href="packaging.html" class="back-btn">← Volver a Packaging</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 1: LOGO -->
+    <section class="hero-cabrales">
+        <img src="img/cabrales.png" alt="Cabrales" class="cabrales-logo">
+    </section>
+
+    <!-- SECCIÓN 2: YERBA -->
+    <section class="producto-section bg-yerba">
+        <!-- Imagen al corte -->
+        <div class="img-bleed-container">
+            <img src="img/yerba.png" alt="Yerba Cabrales" class="producto-principal-img">
+        </div>
+        
+        <!-- Texto e icono (Se animan al scroll) -->
+        <div class="info-container">
+            <img src="img/mate.png" alt="Mate Cabrales" class="img-complementaria reveal-text">
+            <h2 class="producto-nombre reveal-text">Yerba</h2>
+            <p class="producto-descripcion reveal-text">
+                El ritual de compartir. Nuestra yerba Cabrales está elaborada con hojas seleccionadas, brindando un sabor intenso y duradero. Su packaging verde profundo evoca la naturaleza y la tradición de la cosecha.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: CAFÉ -->
+    <section class="producto-section bg-cafe">
+        <!-- Imagen al corte -->
+        <div class="img-bleed-container">
+            <img src="img/cafe.png" alt="Café Cabrales" class="producto-principal-img">
+        </div>
+        
+        <!-- Texto e icono -->
+        <div class="info-container">
+            <img src="img/feca.png" alt="Café Cabrales" class="img-complementaria reveal-text">
+            <h2 class="producto-nombre reveal-text">Café</h2>
+            <p class="producto-descripcion reveal-text">
+                Notas intensas y aroma profundo. Cabrales Café es el resultado de una cuidadosa selección de granos, tostados para resaltar su carácter. Su empaque beige evoca la calidez de una taza recién servida.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: TÉ -->
+    <section class="producto-section bg-te">
+        <!-- Imagen al corte -->
+        <div class="img-bleed-container">
+            <img src="img/te.png" alt="Té Cabrales" class="producto-principal-img">
+        </div>
+        
+        <!-- Texto e icono -->
+        <div class="info-container">
+            <img src="img/tee.png" alt="Té Cabrales" class="img-complementaria reveal-text">
+            <h2 class="producto-nombre reveal-text">Té</h2>
+            <p class="producto-descripcion reveal-text">
+                Frescura y tradición en cada hoja. Nuestra línea de tés ofrece una experiencia serena y equilibrada. El verde suave de su packaging refleja la calma y la pureza de una infusión perfecta.
+            </p>
+        </div>
+    </section>
+
+    <!-- SCRIPT DEL CURSOR Y REVEAL SCROLL -->
+    <script>
+        // 1. Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        if(cursor && cursorDot) {
+            document.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+                setTimeout(() => {
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                }, 50);
+            });
+            document.querySelectorAll('a, .cabrales-logo, .img-complementaria').forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    cursor.style.width = '50px'; cursor.style.height = '50px';
+                    cursor.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+                });
+                link.addEventListener('mouseleave', () => {
+                    cursor.style.width = '24px'; cursor.style.height = '24px';
+                    cursor.style.backgroundColor = 'transparent';
+                });
+            });
+        }
+
+        // 2. Animación de texto al hacer Scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal-text');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Ejecutar al cargar por si ya hay elementos visibles
+        });
+    </script>
+</body>
+</html>

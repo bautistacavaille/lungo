@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Proyecto | Lungo</title>
+    
+    <!-- Fuentes y estilos globales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/trazo.png">
+    
+    <!-- ENLACE AL CSS PRINCIPAL (Mismos estilos que el index) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* --- ESTILOS ESPECÍFICOS PARA EL FORMULARIO --- */
+        .formulario-page { 
+            padding: 150px 0 100px 0; 
+            min-height: 100vh; 
+            display: flex;
+            align-items: center;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 50px;
+            transition: color 0.3s;
+        }
+        .back-btn:hover { color: var(--color-primary); }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* Columna de Texto (Izquierda) */
+        .form-texto .section-subtitle { margin-bottom: 20px; }
+        .form-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -3px;
+            color: #000;
+            margin-bottom: 30px;
+        }
+        .form-desc {
+            font-size: 1.2rem;
+            color: #444;
+            font-weight: 500;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        /* Columna del Formulario (Derecha) */
+        .form-proyecto {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 20px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            background-color: var(--color-gray);
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background-color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .form-grid { grid-template-columns: 1fr; gap: 40px; }
+            .formulario-page { padding: 120px 0 80px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PUNTERO -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- SOCALO SUPERIOR -->
+    <div class="top-marquee">
+        <div class="marquee-content">
+            <span>LUNGO</span> <span class="dot">|</span> <span>SOLUCIONES GRAFICAS</span> <span class="dot">●</span>
+            <span>LUNGO</span> <span class="dot">|</span> <span>SOLUCIONES GRAFICAS</span> <span class="dot">●</span>
+            <span>LUNGO</span> <span class="dot">|</span> <span>SOLUCIONES GRAFICAS</span> <span class="dot">●</span>
+            <span>LUNGO</span> <span class="dot">|</span> <span>SOLUCIONES GRAFICAS</span> <span class="dot">●</span>
+            <span>LUNGO</span> <span class="dot">|</span> <span>SOLUCIONES GRAFICAS</span> <span class="dot">●</span>
+            <span>LUNGO</span> <span class="dot">|</span> <span>SOLUCIONES GRAFICAS</span> <span class="dot">●</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html">
+                <img src="img/marca.png" alt="Lungo Logo" class="logo-img">
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html#estudio">Estudio</a>
+                <a href="index.html#servicios">Servicios</a>
+                <a href="index.html#proceso">Proceso</a>
+                <a href="index.html#proyectos">Proyectos</a>
+                <a href="index.html#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container formulario-page">
+        
+        <div style="width: 100%;">
+            <!-- Botón Volver -->
+            <a href="index.html#contacto" class="back-btn">← Volver al inicio</a>
+
+            <!-- Grilla de 2 columnas: Texto y Formulario -->
+            <div class="form-grid">
+                
+                <!-- Columna Izquierda: Texto -->
+                <div class="form-texto">
+                    <span class="section-subtitle">INICIAR PROYECTO</span>
+                    <h1 class="form-title">¿Empezamos?</h1>
+                    <p class="form-desc">Contanos qué tenés en mente. Nos ponemos en contacto a la brevedad para entender tu proyecto y buscar la mejor solución.</p>
+                </div>
+
+                <!-- Columna Derecha: Formulario -->
+                <div>
+                    <!-- ACÁ VA EL FORMULARIO CONECTADO A FORMSPREE -->
+                    <!-- IMPORTANTE: Reemplazá "TU_ID_DE_FORMSPREE" por tu código real -->
+                    <form action="https://formspree.io/f/TU_ID_DE_FORMSPREE" method="POST" class="form-proyecto">
+                        
+                        <div class="form-group">
+                            <label for="nombre">Nombre y Apellido</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Pérez">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp (opcional)</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej: +54 9 1234 5678">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipo">¿Qué necesitás?</label>
+                            <select id="tipo" name="tipo_proyecto" required>
+                                <option value="" disabled selected>Seleccioná una opción</option>
+                                <option value="Crear una marca desde cero">Crear una marca desde cero</option>
+                                <option value="Modificar/Rediseñar marca existente">Modificar/Rediseñar marca existente</option>
+                                <option value="Diseño de packaging">Diseño de packaging</option>
+                                <option value="Diseño editorial">Diseño editorial</option>
+                                <option value="Redes sociales">Redes sociales</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje (contanos un poco más)</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Ej: Tengo una marca de café y necesito un rediseño..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Enviar consulta</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- SCRIPT DEL CURSOR -->
+    <script>
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+
+        if(cursor && cursorDot) {
+            document.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                }, 50);
+            });
+
+            const links = document.querySelectorAll('a, button');
+            links.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    cursor.style.width = '50px';
+                    cursor.style.height = '50px';
+                    cursor.style.backgroundColor = 'rgba(45, 45, 134, 0.1)';
+                });
+                link.addEventListener('mouseleave', () => {
+                    cursor.style.width = '24px';
+                    cursor.style.height = '24px';
+                    cursor.style.backgroundColor = 'transparent';
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>
